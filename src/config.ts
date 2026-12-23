@@ -68,15 +68,24 @@ export const config = {
     projects: [
         {
             id: 1,
-            title: "CricketLytics",
-            category: "AI / Computer Vision",
-            technologies: "Python, MediaPipe, OpenCV, NumPy",
+            title: "ReliefChain",
+            category: "Full Stack / Databases",
+            technologies: "Flask, PostgreSQL, MongoDB (GridFS), Fernet encryption",
             image: "",
-            github: "https://github.com/ByteWizard-tech/Criclytics",
-            description: "Analyses cricket batting technique from video. Tracks 33 body landmarks with MediaPipe, measures joint angles live, classifies shots (drive, pull, sweep, cut and more), tracks the ball and gives shot-specific posture coaching."
+            github: "https://github.com/ByteWizard-tech/Relief-Chain",
+            description: "Traces a relief donation from donor to family. Each stage (received, allocated, distributed, completed) is sealed on a hash-chained ledger the database refuses to edit, hand-out photos are hashed, beneficiary names are encrypted, and anyone can verify a receipt's trail. Team project."
         },
         {
             id: 2,
+            title: "SakhiSutra",
+            category: "AI Agents",
+            technologies: "Python, FastAPI, Gemini, Sarvam AI, Telegram, SQLite",
+            image: "",
+            github: "https://github.com/ByteWizard-tech/SakhiSutra",
+            description: "Voice-first, multi-agent co-manager for women's self-help groups, built for Tech4Bharat 2026 with Nithin Eashwar. Five agents price, split, track, quality-check and pay out bulk orders over Telegram voice notes in local languages, with group-approved payouts on a hash-chained ledger."
+        },
+        {
+            id: 3,
             title: "FinanceAI Dashboard",
             category: "Full Stack",
             technologies: "React, Node.js, Express, SQLite, JWT, Recharts",
@@ -84,15 +93,6 @@ export const config = {
             github: "https://github.com/ByteWizard-tech/finance-dashboard",
             live: "https://finance-dashboard-teal-two.vercel.app",
             description: "Personal finance dashboard with JWT auth, budgets and interactive charts. Auto-categorizes transactions, flags unusual spending, compares months and forecasts next month's expenses."
-        },
-        {
-            id: 3,
-            title: "Logistics AI",
-            category: "Algorithms",
-            technologies: "Python, FastAPI, SQLite, JavaScript",
-            image: "",
-            github: "https://github.com/ByteWizard-tech/logistics_ai",
-            description: "Fleet routing optimizer for Bengaluru deliveries. Orders flow through a QuickSort priority triage, 0/1 Knapsack van packing and route optimization, visualised live on a synced web dashboard."
         },
         {
             id: 4,

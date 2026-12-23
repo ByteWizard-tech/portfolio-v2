@@ -78,6 +78,46 @@ export const note = (freq: number, length: number, volume: number, to = freq, ty
   osc.stop(t + length + 0.05);
 };
 
+/* Cannon: a noise blast that darkens as it rolls away, over a falling sub-bass thump. */
+const buses = new WeakMap<BaseAudioContext, AudioNode>(); // one limiter, so a volley does not clip
+
+export const boom = (ctx: BaseAudioContext | null = audio) => {
+  if (!ctx || (ctx === audio && audio.state !== "running")) return;
+  let bus = buses.get(ctx);
+  if (!bus) {
+    const limiter = ctx.createDynamicsCompressor();
+    limiter.threshold.value = -5;
+    limiter.ratio.value = 12;
+    limiter.attack.value = 0.002;
+    limiter.connect(ctx.destination);
+    buses.set(ctx, (bus = limiter));
+  }
+  const t = ctx.currentTime;
+  const play = (source: AudioScheduledSourceNode, chain: AudioNode, volume: number, length: number) => {
+    const gain = ctx.createGain();
+    gain.gain.setValueAtTime(Math.max(0.0001, volume * master), t);
+    gain.gain.exponentialRampToValueAtTime(0.0001, t + length);
+    chain.connect(gain).connect(bus);
+    source.start(t);
+    source.stop(t + length);
+  };
+
+  const noise = ctx.createBufferSource();
+  noise.buffer = ctx.createBuffer(1, ctx.sampleRate * 1.4, ctx.sampleRate);
+  const samples = noise.buffer.getChannelData(0);
+  for (let i = 0; i < samples.length; i++) samples[i] = Math.random() * 2 - 1;
+  const lowpass = ctx.createBiquadFilter();
+  lowpass.frequency.setValueAtTime(2400, t);
+  lowpass.frequency.exponentialRampToValueAtTime(70, t + 0.9);
+  noise.connect(lowpass);
+  play(noise, lowpass, 0.9, 1.4);
+
+  const sub = ctx.createOscillator();
+  sub.frequency.setValueAtTime(130, t);
+  sub.frequency.exponentialRampToValueAtTime(32, t + 0.5);
+  play(sub, sub, 0.8, 0.9);
+};
+
 const lines = ["mrrp!", "COYG!", "North London is red.", "I only chase red balls.", "trust the process."];
 
 export const Buddy = () => {

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { note } from "./HomeExtras";
+import { boom, note } from "./HomeExtras";
 
 /* Arsenal easter eggs: a cannon that fires footballs, plus typed secrets (coyg, invincibles, henry). */
 type Ball = { el: HTMLButtonElement; x: number; y: number; vx: number; vy: number; spin: number };
@@ -62,7 +62,7 @@ const Arsenal = () => {
       };
       layer.current?.append(el);
       balls.add(ball);
-      note(90, 0.4, 0.3, 35, "sawtooth");
+      boom();
       barrel.current?.animate([{ translate: "0" }, { translate: "9px 4px" }, { translate: "0" }], 220);
       frame ||= requestAnimationFrame(step);
     };
